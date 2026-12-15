@@ -1,12 +1,10 @@
 "use client";
 
 import { useRef } from "react";
-import { Canvas } from "@react-three/fiber";
-import { Environment, OrbitControls } from "@react-three/drei";
 import { gsap, useGSAP } from "@/lib/gsapConfig";
 import MagneticButton from "./MagneticButton";
 import { ArrowRight } from "lucide-react";
-import ToothModel from "./ToothModel";
+import DesktopTooth from "./DesktopTooth";
 import { useBooking } from "@/lib/BookingContext";
 
 export default function Philosophy() {
@@ -72,16 +70,9 @@ export default function Philosophy() {
         </div>
 
         {/* Center 3D Element (R3F Canvas) */}
-        <div className="relative z-10 flex-1 w-full h-[50vh] md:h-[60vh] flex items-center justify-center">
+        <div className="relative z-10 flex-1 w-full h-[60vh] hidden md:flex items-center justify-center">
             <div className="w-full h-full relative cursor-grab active:cursor-grabbing">
-                <Canvas dpr={[1, 2]} camera={{ position: [0, 0, 5], fov: 45 }}>
-                    <ambientLight intensity={0.6} />
-                    <spotLight position={[5, 10, 5]} angle={0.15} penumbra={1} intensity={1} castShadow />
-                    <Environment preset="city" />
-                    {/* Reusing the same ToothModel, maybe slightly different scale/rotation if needed */}
-                    <ToothModel scale={0.6} /> 
-                    <OrbitControls enableZoom={false} enablePan={false} autoRotate={true} autoRotateSpeed={-1.5} />
-                </Canvas>
+                <DesktopTooth scale={0.6} speed={-1.5} />
             </div>
         </div>
 

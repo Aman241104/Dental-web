@@ -6,7 +6,8 @@ import { useGSAP } from "@/lib/gsapConfig";
 import MagneticButton from "./MagneticButton";
 import gsap from "gsap";
 import { useBooking } from "@/lib/BookingContext";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Phone } from "lucide-react";
+import { TEL_LINK, PHONE_DISPLAY, WHATSAPP_LINK, trackConversion } from "@/lib/contact";
 import Image from "next/image";
 
 export default function Navbar() {
@@ -154,7 +155,14 @@ export default function Navbar() {
           </div>
 
           {/* Desktop CTA */}
-          <div className="hidden md:block">
+          <div className="hidden md:flex items-center gap-2">
+            <a
+                href={TEL_LINK}
+                onClick={() => trackConversion("phone_click", "navbar")}
+                className="inline-flex items-center gap-2 px-5 py-3 bg-white/90 border border-navy/10 rounded-full text-xs font-bold text-navy uppercase tracking-widest hover:bg-white transition-colors shadow-md"
+            >
+                <Phone size={14} /> Call Now
+            </a>
             <MagneticButton>
                 <button 
                     onClick={openBooking}
@@ -165,13 +173,24 @@ export default function Navbar() {
             </MagneticButton>
           </div>
 
-          {/* ================= MOBILE TOGGLE ================= */}
+          {/* ================= MOBILE CALL + TOGGLE ================= */}
+          <div className="md:hidden flex items-center gap-2 relative z-[1001]">
+          <a
+            href={TEL_LINK}
+            onClick={() => trackConversion("phone_click", "navbar_mobile")}
+            aria-label={`Call ${PHONE_DISPLAY}`}
+            className="h-12 px-4 flex items-center gap-2 rounded-full bg-navy text-white shadow-lg text-sm font-semibold active:scale-95 transition-transform"
+          >
+            <Phone size={18} /> Call
+          </a>
           <button 
+            aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
             onClick={toggleMenu}
-            className="md:hidden relative z-[1001] w-12 h-12 flex items-center justify-center rounded-full bg-white shadow-lg text-navy transition-transform duration-300 active:scale-95 cursor-pointer"
+            className="w-12 h-12 flex items-center justify-center rounded-full bg-white shadow-lg text-navy transition-transform duration-300 active:scale-95 cursor-pointer"
           >
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
+          </div>
         </div>
       </nav>
 
@@ -265,6 +284,15 @@ export default function Navbar() {
                 >
                     Book Appointment
                 </button>
+                <a
+                    href={WHATSAPP_LINK}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => { trackConversion("whatsapp_click", "mobile_menu"); setIsMobileMenuOpen(false); }}
+                    className="mt-3 w-full flex items-center justify-center bg-[#25D366] text-white rounded-full py-4 text-lg font-medium"
+                >
+                    Chat on WhatsApp
+                </a>
             </div>
         </div>
       </div>

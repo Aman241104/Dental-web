@@ -1,14 +1,14 @@
 "use client";
 
 import { useRef } from "react";
-import { Canvas } from "@react-three/fiber";
-import { OrbitControls, Environment } from "@react-three/drei";
+import DesktopTooth from "./DesktopTooth";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsapConfig";
 import MagneticButton from "./MagneticButton";
-import { ArrowRight, Star } from "lucide-react";
+import { ArrowRight, Star, Phone } from "lucide-react";
+import { TEL_LINK, WHATSAPP_LINK, trackConversion } from "@/lib/contact";
+import { WhatsAppIcon } from "./FloatingContact";
 import { useBooking } from "@/lib/BookingContext";
 
-import ToothModel from "./ToothModel";
 import Stats from "./Stats";
 
 export default function Hero() {
@@ -92,7 +92,7 @@ export default function Hero() {
               {/* Left Column: Text Content */}
               <div ref={textRef} className="flex flex-col items-start space-y-8 pt-20 md:pt-0">
                    {/* Headline */}
-                   <h1 className="text-7xl md:text-8xl lg:text-9xl font-serif leading-[0.9] tracking-tight text-navy will-change-transform">
+                   <h1 className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-serif leading-[0.9] tracking-tight text-navy will-change-transform">
                       <span className="hero-line block">Exceptional</span>
                       <div className="hero-line flex flex-wrap gap-x-4 items-baseline">
                           <span className="text-blue-600 font-sans font-light tracking-tighter italic">Dental</span>
@@ -106,7 +106,7 @@ export default function Hero() {
                    </p>
 
                    {/* CTA */}
-                   <div className="hero-cta pt-4 will-change-transform">
+                   <div className="hero-cta pt-4 will-change-transform flex flex-wrap items-center gap-3">
                         <MagneticButton>
                             <button 
                                 onClick={openBooking}
@@ -115,6 +115,22 @@ export default function Hero() {
                                 Book Now <ArrowRight size={20} />
                             </button>
                         </MagneticButton>
+                        <a
+                            href={WHATSAPP_LINK}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={() => trackConversion("whatsapp_click", "hero")}
+                            className="flex items-center gap-2 bg-[#25D366] text-white px-6 py-4 rounded-full font-medium text-lg shadow-lg shadow-[#25D366]/20 hover:brightness-95 transition"
+                        >
+                            <WhatsAppIcon size={20} /> WhatsApp
+                        </a>
+                        <a
+                            href={TEL_LINK}
+                            onClick={() => trackConversion("phone_click", "hero")}
+                            className="flex items-center gap-2 border border-navy/20 text-navy px-6 py-4 rounded-full font-medium text-lg hover:bg-navy hover:text-white transition"
+                        >
+                            <Phone size={20} /> Call Now
+                        </a>
                    </div>
                    
                    {/* Stats Row */}
@@ -134,13 +150,7 @@ export default function Hero() {
               {/* Right Column: 3D Centerpiece (R3F Canvas) */}
               <div id="tooth-container" className="relative w-full h-[60vh] md:h-full hidden md:flex items-center justify-center z-50">
                   <div className="w-full h-full relative cursor-grab active:cursor-grabbing">
-                      <Canvas dpr={[1, 2]} camera={{ position: [0, 0, 5], fov: 45 }}>
-                          <ambientLight intensity={0.6} />
-                          <spotLight position={[5, 10, 5]} angle={0.15} penumbra={1} intensity={1} castShadow />
-                          <Environment preset="city" />
-                          <ToothModel />
-                          <OrbitControls enableZoom={false} enablePan={false} autoRotate={true} autoRotateSpeed={1.5} />
-                      </Canvas>
+                      <DesktopTooth />
                   </div>
               </div>
           </div>

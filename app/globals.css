@@ -70,3 +70,6 @@ html.lenis, html.lenis body {
 .lenis.lenis-scrolling iframe {
   pointer-events: none;
 }
+
+/* stop decorative oversized elements (watermark, carousels) from causing sideways scroll on phones */
+html, body { overflow-x: clip; }

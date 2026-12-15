@@ -4,6 +4,8 @@ import { useRef, useState, useEffect } from "react";
 import { gsap, useGSAP } from "@/lib/gsapConfig";
 import { Play, Pause, Volume2, VolumeX } from "lucide-react";
 import clsx from "clsx";
+import { TEL_LINK, WHATSAPP_LINK, trackConversion } from "@/lib/contact";
+import { WhatsAppIcon } from "./FloatingContact";
 
 export default function About() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -220,14 +222,22 @@ export default function About() {
                 Dr. Chahana provides comprehensive dental care with a focus on aesthetics and function. She treats every patient with personalization, ensuring a comfortable experience and long-lasting healthy smiles.
             </p>
             
-            <div className="flex gap-4 pt-4">
+            <div className="flex flex-wrap gap-4 pt-4">
                 <a 
-                    href={`https://wa.me/916353070793?text=${encodeURIComponent("Hello, I would like to schedule a visit to Chahana Dental Studio.")}`}
+                    href={WHATSAPP_LINK}
+                    onClick={() => trackConversion("whatsapp_click", "about")}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="px-8 py-4 rounded-full bg-blue-600 text-white hover:bg-blue-700 transition-all duration-300 font-medium shadow-lg shadow-blue-600/20 inline-block"
                 >
                     Schedule Your Visit Now
+                </a>
+                <a
+                    href={TEL_LINK}
+                    onClick={() => trackConversion("phone_click", "about")}
+                    className="px-8 py-4 rounded-full border border-navy/20 text-navy hover:bg-navy hover:text-white transition-all duration-300 font-medium inline-block"
+                >
+                    Call Now
                 </a>
             </div>
         </div>

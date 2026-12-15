@@ -6,6 +6,7 @@ import { useGSAP } from "@gsap/react";
 import { Check, ArrowRight, Activity, Smile, Search, Calendar, AlertCircle } from "lucide-react";
 import MagneticButton from "./MagneticButton";
 import clsx from "clsx";
+import { PHONE, trackConversion } from "@/lib/contact";
 
 type Step = "entry" | "discomfort" | "concern" | "timeline" | "success";
 
@@ -227,7 +228,7 @@ export default function SmileAssessment() {
                         </p>
                         <div className="pt-6">
                             <a 
-                                href={`https://wa.me/916353070793?text=${encodeURIComponent(
+                                href={`https://wa.me/${PHONE.slice(1)}?text=${encodeURIComponent(
                                     `Hello, I completed the Care Assessment.\n\n` +
                                     `Discomfort: ${answers.discomfort}\n` +
                                     `Concern: ${answers.concern}\n` +
@@ -236,6 +237,7 @@ export default function SmileAssessment() {
                                 )}`}
                                 target="_blank"
                                 rel="noopener noreferrer"
+                                onClick={() => trackConversion("appointment_form_submit", "smile_assessment")}
                                 className="text-blue-600 font-semibold underline decoration-blue-200 decoration-2 underline-offset-4 hover:text-blue-800"
                             >
                                 Continue to Booking on WhatsApp

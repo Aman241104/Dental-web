@@ -107,7 +107,7 @@ export default function NotFound() {
         </h2>
         
         <p className="text-navy-100/60 font-sans text-lg md:text-xl leading-relaxed">
-            Unlike a missing tooth, we can't fix this URL. <br className="hidden md:block"/>
+            Unlike a missing tooth, we can&apos;t fix this URL. <br className="hidden md:block"/>
             This page seems to have drifted out of alignment.
         </p>
 

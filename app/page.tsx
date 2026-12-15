@@ -18,10 +18,10 @@ export const metadata: Metadata = {
     siteName: "Chahana Dental Studio",
     images: [
       {
-        url: "/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Celestia Dental Clinic Interior",
+        url: "/sm_logo.png",
+        width: 800,
+        height: 800,
+        alt: "Chahana Dental Studio",
       },
     ],
     locale: "en_IN",
@@ -31,17 +31,9 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Chahana Dental Studio | Best Dentist in Ahmedabad",
     description: "Luxury cosmetic dentistry and implants in Ahmedabad.",
-    images: ["/og-image.jpg"],
+    images: ["/sm_logo.png"],
   },
 };
-
-
-
-
-
-
-
-
 
 export default function Home() {
   return (

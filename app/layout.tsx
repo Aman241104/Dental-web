@@ -4,6 +4,10 @@ import SmoothScroll from "@/components/SmoothScroll";
 import Navbar from "@/components/Navbar";
 import { BookingProvider } from "@/lib/BookingContext";
 import BookingModal from "@/components/BookingModal";
+import FloatingContact from "@/components/FloatingContact";
+import Script from "next/script";
+
+const GADS_ID = process.env.NEXT_PUBLIC_GADS_ID;
 import "./globals.css";
 
 const geistSans = Geist({
@@ -14,7 +18,8 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
-});const cormorantGaramond = Cormorant_Garamond({
+});
+const cormorantGaramond = Cormorant_Garamond({
   variable: "--font-cormorant-garamond",
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
@@ -73,7 +78,7 @@ export default function RootLayout({
                   "@context": "https://schema.org",
                   "@type": "Dentist",
                   "name": "Chahana Dental Studio",
-                  "image": "https://chahanadentalstudio.com/og-image.jpg",
+                  "image": "https://chahanadentalstudio.com/sm_logo.png",
                   "description": "Luxurious, high-tech dental boutique in Ahmedabad offering painless laser treatments and cosmetic makeovers.",
                   "address": {
                     "@type": "PostalAddress",
@@ -114,7 +119,16 @@ export default function RootLayout({
               }}
             />
             {children}
+            <FloatingContact />
         </BookingProvider>
+        {GADS_ID && (
+          <>
+            <Script src={`https://www.googletagmanager.com/gtag/js?id=${GADS_ID}`} strategy="afterInteractive" />
+            <Script id="gads-init" strategy="afterInteractive">
+              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config','${GADS_ID}');`}
+            </Script>
+          </>
+        )}
       </body>
     </html>
   );

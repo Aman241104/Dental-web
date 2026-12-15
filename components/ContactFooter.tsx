@@ -4,6 +4,7 @@ import { Instagram, Monitor, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import MagneticButton from "@/components/MagneticButton";
 import { useState } from "react";
+import { PHONE, PHONE_DISPLAY, TEL_LINK, WHATSAPP_LINK, trackConversion } from "@/lib/contact";
 
 export default function ContactFooter() {
   const [formData, setFormData] = useState({
@@ -19,7 +20,7 @@ export default function ContactFooter() {
      const email = formData.email ? `(${formData.email})` : "";
      const inquiry = formData.inquiry || "I would like to book an appointment.";
      const baseMessage = `Hello, I'm ${name} ${email}. ${inquiry}`;
-     return `https://wa.me/916353070793?text=${encodeURIComponent(baseMessage)}`;
+     return `https://wa.me/${PHONE.slice(1)}?text=${encodeURIComponent(baseMessage)}`;
   };
 
   return (
@@ -104,6 +105,8 @@ export default function ContactFooter() {
                                 href={getWhatsAppLink()}
                                 target="_blank"
                                 rel="noopener noreferrer"
+                                // filled form = form lead; empty = plain WhatsApp enquiry
+                                onClick={() => trackConversion(formData.name.trim() ? "appointment_form_submit" : "whatsapp_click", "contact_form")}
                                 className="w-full bg-blue-600 text-white rounded-full py-4 px-8 text-lg font-medium flex items-center justify-center gap-2 hover:bg-blue-700 transition-colors shadow-lg shadow-blue-600/20 cursor-pointer"
                             >
                                 <ArrowUpRight size={20} />
@@ -125,8 +128,9 @@ export default function ContactFooter() {
                     </div>
                     <div>
                         <h4 className="font-bold text-navy uppercase tracking-wider text-xs mb-1">Contact</h4>
-                        <p>+91 6353 070 793</p>
-                        <p className="lowercase">chahanadentalstudio@gmail.com</p>
+                        <p><a href={TEL_LINK} onClick={() => trackConversion("phone_click", "footer")} className="hover:text-blue-600 underline-offset-4 hover:underline">{PHONE_DISPLAY}</a></p>
+                        <p><a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" onClick={() => trackConversion("whatsapp_click", "footer")} className="hover:text-blue-600 underline-offset-4 hover:underline">WhatsApp us</a></p>
+                        <p className="lowercase"><a href="mailto:chahanadentalstudio@gmail.com" className="hover:text-blue-600">chahanadentalstudio@gmail.com</a></p>
                     </div>
                 </div>
 
