@@ -52,19 +52,19 @@ export default function Philosophy() {
       className="relative w-full flex justify-center bg-pearl pt-0 pb-0"
     >
       {/* Main Vision Container (Simpler) */}
-      <div className="relative w-full max-w-7xl flex flex-col md:flex-row items-center justify-between p-8 md:p-16 overflow-hidden">
+      <div className="relative w-full max-w-7xl flex flex-col md:flex-row items-stretch md:items-center justify-between gap-10 md:gap-0 px-6 py-14 md:p-16 overflow-hidden">
         {/* Top Gradient Fade for smooth transition */}
         <div className="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-pearl to-transparent z-20 pointer-events-none" />
         
         {/* Left Content */}
-        <div ref={textLeftRef} className="relative z-10 flex-1 flex flex-col items-start space-y-4 max-w-sm pt-8 md:pt-0">
-            <h2 className="text-3xl md:text-4xl font-sans font-medium text-navy leading-tight tracking-tight">
+        <div ref={textLeftRef} className="relative z-10 flex-1 flex flex-col items-start space-y-4 md:max-w-sm">
+            <h2 className="text-4xl font-sans font-medium text-navy leading-[1.1] tracking-tight">
                 Not all smiles <br />
                 <span className="text-blue-600">need fixing,</span><br />
                 some <br />
                 <span className="text-blue-600 font-serif italic">need vision.</span>
             </h2>
-            <p className="text-navy/60 text-sm leading-relaxed max-w-[280px]">
+            <p className="text-navy/60 text-base md:text-sm leading-relaxed md:max-w-[280px]">
                 We bring premium orthodontics and aesthetic care to craft smiles that those who seek perfection truly deserve.
             </p>
         </div>
@@ -77,16 +77,16 @@ export default function Philosophy() {
         </div>
 
         {/* Right Content */}
-        <div ref={textRightRef} className="relative z-10 flex-1 flex flex-col items-end text-right space-y-6 max-w-sm pb-8 md:pb-0">
-             <h2 className="text-3xl md:text-4xl font-serif text-navy leading-none">
+        <div ref={textRightRef} className="relative z-10 flex-1 flex flex-col items-start md:items-end text-left md:text-right space-y-6 md:max-w-sm pt-8 md:pt-0 border-t border-navy/10 md:border-0">
+             <h2 className="text-4xl font-serif text-navy leading-[1.05]">
                 Luxury care <br />
                 <span className="font-sans font-light">made personal</span>
              </h2>
 
-             <MagneticButton>
+             <MagneticButton className="w-full md:w-auto">
                 <button 
                   onClick={openBooking}
-                  className="flex items-center gap-3 bg-blue-600 text-white px-8 py-3 rounded-full font-medium text-sm hover:bg-blue-700 transition-all duration-300 shadow-lg shadow-blue-600/30 cursor-pointer icon-hover-move"
+                  className="w-full md:w-auto justify-center flex items-center gap-3 bg-blue-600 text-white px-8 py-4 md:py-3 rounded-full font-medium text-base md:text-sm hover:bg-blue-700 transition-all duration-300 shadow-lg shadow-blue-600/30 cursor-pointer icon-hover-move"
                 >
                     Schedule a visit <ArrowRight size={16} />
                 </button>

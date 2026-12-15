@@ -42,7 +42,7 @@ export default function BookingModal() {
     const [year, month, day] = date.split("-");
     const formattedDate = `${day}-${month}-${year}`;
 
-    const message = `Hello, I would like to schedule a visit. My name is ${name}. I am interested in an appointment on ${formattedDate} at ${time}.`;
+    const message = `Hello Dr. Chahana, I would like to schedule a visit. My name is ${name}. I am interested in an appointment on ${formattedDate} at ${time}.`;
     const url = `https://wa.me/${PHONE.slice(1)}?text=${encodeURIComponent(message)}`;
     trackConversion("appointment_form_submit", "booking_modal");
     window.open(url, "_blank");

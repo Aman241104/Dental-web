@@ -19,7 +19,7 @@ export default function ContactFooter() {
      const name = formData.name || "Guest";
      const email = formData.email ? `(${formData.email})` : "";
      const inquiry = formData.inquiry || "I would like to book an appointment.";
-     const baseMessage = `Hello, I'm ${name} ${email}. ${inquiry}`;
+     const baseMessage = `Hello Dr. Chahana, I'm ${name} ${email}. ${inquiry}`;
      return `https://wa.me/${PHONE.slice(1)}?text=${encodeURIComponent(baseMessage)}`;
   };
 

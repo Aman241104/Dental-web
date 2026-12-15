@@ -229,7 +229,7 @@ export default function SmileAssessment() {
                         <div className="pt-6">
                             <a 
                                 href={`https://wa.me/${PHONE.slice(1)}?text=${encodeURIComponent(
-                                    `Hello, I completed the Care Assessment.\n\n` +
+                                    `Hello Dr. Chahana, I completed the Care Assessment.\n\n` +
                                     `Discomfort: ${answers.discomfort}\n` +
                                     `Concern: ${answers.concern}\n` +
                                     `Timeline: ${answers.timeline}\n\n` +

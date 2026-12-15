@@ -4,7 +4,7 @@ export const PHONE = "+916353070793";
 export const PHONE_DISPLAY = "+91 63530 70793";
 export const TEL_LINK = `tel:${PHONE}`;
 export const WHATSAPP_LINK = `https://wa.me/${PHONE.slice(1)}?text=${encodeURIComponent(
-  "Hello Chahana Dental Studio, I would like to enquire about a dental treatment."
+  "Hello Dr. Chahana, I would like to enquire about a dental treatment."
 )}`;
 
 // Google Ads: set NEXT_PUBLIC_GADS_ID (AW-XXXXXXXXX) and one conversion label per action

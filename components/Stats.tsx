@@ -51,21 +51,21 @@ export default function Stats() {
       className="relative w-full bg-transparent z-20 py-0"
     >
       <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8 text-center">
+        <div className="grid grid-cols-3 gap-2 md:gap-8 text-center bg-white/70 md:bg-transparent backdrop-blur-sm md:backdrop-blur-none rounded-3xl md:rounded-none py-5 md:py-0 border border-navy/5 md:border-0">
           {stats.map((stat) => (
-            <div key={stat.id} className="flex flex-col items-center justify-center space-y-2">
+            <div key={stat.id} className="flex flex-col items-center justify-start space-y-1 md:space-y-2">
               <div className="flex items-baseline justify-center">
                 <span
                   id={`stat-${stat.id}`}
-                  className="text-6xl md:text-7xl font-sans font-light text-blue-600 tracking-tighter"
+                  className="text-4xl sm:text-5xl md:text-7xl font-sans font-light text-blue-600 tracking-tighter"
                 >
                   0
                 </span>
-                <span className="text-6xl md:text-7xl font-sans font-light text-blue-600">
+                <span className="text-4xl sm:text-5xl md:text-7xl font-sans font-light text-blue-600">
                   {stat.suffix}
                 </span>
               </div>
-              <p className="text-navy/80 font-medium text-sm md:text-base uppercase tracking-widest">
+              <p className="text-navy/70 font-medium text-[11px] leading-tight md:text-base uppercase tracking-wide md:tracking-widest">
                 {stat.label}
               </p>
             </div>

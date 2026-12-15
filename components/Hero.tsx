@@ -134,15 +134,15 @@ export default function Hero() {
                    </div>
                    
                    {/* Stats Row */}
-                   <div className="hero-stat flex items-center gap-12 pt-12 border-t border-navy/10 mt-8 w-full will-change-transform">
+                   <div className="hero-stat flex items-center gap-5 md:gap-12 pt-6 md:pt-12 border-t border-navy/10 mt-4 md:mt-8 w-full will-change-transform">
                        <div className="flex items-center gap-4">
-                           <span className="text-sm text-navy/60 font-sans leading-tight">Achieve Your<br/>Dream Smile</span>
+                           <span className="text-[13px] md:text-sm text-navy/60 font-sans leading-tight">Achieve Your<br/>Dream Smile</span>
                        </div>
-                       <div className="flex items-center gap-4">
-                           <div className="w-12 h-12 rounded-full border border-navy/10 flex items-center justify-center bg-blue-50">
+                       <div className="flex items-center gap-3 md:gap-4">
+                           <div className="w-10 h-10 md:w-12 md:h-12 flex-none rounded-full border border-navy/10 flex items-center justify-center bg-blue-50">
                                 <Star size={16} className="text-blue-600" fill="currentColor" />
                            </div>
-                           <span className="text-sm text-navy/60 font-sans leading-tight">Transforming Healthcare<br/>with Technology</span>
+                           <span className="text-[13px] md:text-sm text-navy/60 font-sans leading-tight">Transforming Healthcare<br/>with Technology</span>
                        </div>
                    </div>
               </div>
