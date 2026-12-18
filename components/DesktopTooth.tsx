@@ -1,5 +1,6 @@
 "use client";
 
+import SplineErrorBoundary from "./SplineErrorBoundary";
 import dynamic from "next/dynamic";
 import { useSyncExternalStore } from "react";
 
@@ -13,5 +14,10 @@ const subscribe = (cb: () => void) => {
 
 export default function DesktopTooth(props: { scale?: number; speed?: number }) {
   const desktop = useSyncExternalStore(subscribe, () => window.matchMedia(QUERY).matches, () => false);
-  return desktop ? <Tooth3D {...props} /> : null;
+  // The 3D lighting file comes from an outside CDN; if it fails, drop the tooth, not the whole page.
+  return desktop ? (
+    <SplineErrorBoundary fallback={null}>
+      <Tooth3D {...props} />
+    </SplineErrorBoundary>
+  ) : null;
 }
